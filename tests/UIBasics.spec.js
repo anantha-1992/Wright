@@ -143,6 +143,12 @@ test.only('TC-05 , Child Window Handling', async function({browser}){
     console.log(email[0]);
     const domain = email[0];
 // i want to use the email address in the login page. So, I will use the fill() method to fill the email address in the username field.
-   await UserName.fill(domain);
-   await page.pause();
+    await UserName.fill(domain);
+    await page.pause();
+//f you want text displayed on the page (headings, paragraphs, links, error messages) 
+// use .textContent().If you want text inside a text box (what a user or .fill() typed in)  use .inputValue().
+    await expect(UserName).toHaveValue(domain);
+    console.log(await UserName.textContent());// does not work for input field, it will return nothing. 
+    //It will return null. So, we have to use inputValue() method to get the value of the input field.
+    console.log(await UserName.inputValue());
 });
