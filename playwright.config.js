@@ -16,7 +16,7 @@ const config = defineConfig({
     //-------------------------------------------------
     //Instead of using headless and headful mode in command line, we can use it here in config file
     // headless: true,
-    headless: false,
+    headless: true,
   },
 });
 
