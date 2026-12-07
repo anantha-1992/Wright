@@ -10,4 +10,5 @@ test.only('Full e-commerce flow', async function(page){
     //Login Click
     const LoginBtn = await page.locator('.btn');
     await LoginBtn.click();
+
 });
