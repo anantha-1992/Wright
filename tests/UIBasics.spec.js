@@ -110,7 +110,7 @@ test('TC-04, UI Controls', async function({page}){
 
 
 // child window handling
-test.only('TC-05 , Child Window Handling', async function({browser}){
+test('TC-05 , Child Window Handling', async function({browser}){
     const context = await browser.newContext();
     const page = await context.newPage();
     const UserName = page.locator('input#username');
