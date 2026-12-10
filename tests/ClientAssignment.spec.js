@@ -13,7 +13,10 @@ test.only('Full e-commerce flow', async function({page}){
     await page.pause();
     // getting all products, since everything is dynamic, we need to get all the products and 
     // then filter out the product we want to add to cart
-    const Product_Title = await page.locator('.card-body b');
+    const Product_Title = await page.locator('.card-body b'); // usual method to get the product title is to use 
+    // locator('.card-body b') but since it's a list of elements, we have to use
+    //  nth() method to select the specific element from the list. Using first() method will select the first element from the list.
+    //  Using last() method will select the last element from the list.
     await Product_Title.first().waitFor();
     console.log(await Product_Title.allTextContents());
 //----------------------------------------------------------------------------------------------------->
@@ -24,7 +27,9 @@ test.only('Full e-commerce flow', async function({page}){
     const Count = await AllProducts.count();
     console.log(Count);
     for(let i=0; i<Count; i++){
-        AllProducts.nth(i);
+        const expectedText = await AllProducts.nth(i).textContent();
+        if(Name==expectedText){
+            
     }
     
 });
