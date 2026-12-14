@@ -32,7 +32,7 @@ test.only('Full e-commerce flow', async function ({ page }) {
 
         if (Name === expectedText) {
             // Click on Add To Cart button inside card i (not expectedText)
-            await AllProducts.nth(i).locator('text="Add To Cart"').click();
+            await AllProducts.nth(i).locator('text=" Add To Cart"').click();
             break; // Exit the loop after adding the product to cart
         } // <-- closes 'if'
     }     // <-- closes 'for' (this one was missing)
