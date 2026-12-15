@@ -1,4 +1,4 @@
-const { test } = require('@playwright/test');
+const { test , expect} = require('@playwright/test');
 
 test.only('Full e-commerce flow', async function ({ page }) {
     await page.goto('https://rahulshettyacademy.com/client/#/auth/login');
@@ -58,8 +58,15 @@ test.only('Full e-commerce flow', async function ({ page }) {
         } // <-- closes 'if'
     }     // <-- closes 'for' (this one was missing)
           // <-- closes 'test.only'
-    await page.locator("[routerlink*='cart']").click();
-    await page.pause();
+    await page.locator("[routerlink*='cart']").click(); // add to cart click
+    // await page.pause();
+    // Asserting the product is present in the cart
+    // Asserting adidas product is present in the cart
+    await page.locator('div li').nth(0).waitFor();
+    const isAdidasPresent = await page.locator('h3:has-text("ADIDAS ORIGINAL")').isVisible();
+    console.log(isAdidasPresent);
+    expect(isAdidasPresent).toBeTruthy();
+
 
 
 }); 
