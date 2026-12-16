@@ -66,7 +66,19 @@ test.only('Full e-commerce flow', async function ({ page }) {
     const isAdidasPresent = await page.locator('h3:has-text("ADIDAS ORIGINAL")').isVisible();
     console.log(isAdidasPresent);
     expect(isAdidasPresent).toBeTruthy();
+// check out button
+    await page.locator("[type = 'button']").nth(1).click();
+    await page.pause();
+    // filling checkout form
+    const CreditCard = await page.locator('div:has-text("Credit Card Number ") input') //Find a <div> that has "Credit Card Number", 
+    //then go down to an <input> inside it
+    await CreditCard.fill('1234 5678 9012 3456');
+    await page.pause();
+    // select year from static dropdown
+    // const Year = await page.locator('select.input').nth(0);
+    // console.log(Year);
 
+    
 
 
 }); 
