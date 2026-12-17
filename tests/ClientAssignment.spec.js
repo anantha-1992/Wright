@@ -88,6 +88,24 @@ test.only('Full e-commerce flow', async function ({ page }) {
     await page.pause();
     await CVV.fill('514');
     await page.pause();
+    // Enter Name on Card
+    const NameOnCard = await page.locator('div:has-text("Name on Card ") input').nth(2);
+    await NameOnCard.fill('Anantha Sridhar');
+    await page.pause();
+    // enter coupon code    
+    const CouponCode = await page.locator('[name="coupon"]');
+    await CouponCode.fill('rahulshettyacademy');
+    await page.pause();
+    // click on Apply button
+    const Apply = await page.locator('[type="submit"]');
+    await Apply.click();
+    // Asserting the coupon success message is displayed
+    const CouponMsg =  await page.locator('[style*="green"]');
+    await expect(CouponMsg).toHaveText('* Coupon Applied!');
+    const CouponMsgText = await CouponMsg.textContent();
+    console.log(CouponMsgText);
+
+    // await page.pause();
 
 
     
