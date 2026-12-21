@@ -4,10 +4,14 @@ test.only('Full e-commerce flow', async function ({ page }) {
     await page.goto('https://rahulshettyacademy.com/client/#/auth/login');
 
     // Login details
+
     const Email = page.locator('[type="email"]');
     const Pwd = page.locator('[type="password"]');
-    await Email.fill('ananthasridhar130892@gmail.com');
+    const email = "ananthasridhar130892@gmail.com";
+
+    await Email.fill(email);
     await Pwd.fill('Anantha@92');
+
 
     // Login Click
     const LoginBtn = page.locator('.btn');
@@ -45,9 +49,9 @@ test.only('Full e-commerce flow', async function ({ page }) {
 
     await AllProducts2.first().waitFor();
     const Count1 = await AllProducts2.count();
-    console.log(Count);
+    console.log(Count1);
 
-    for (let i = 0; i < Count; i++) {
+    for (let i = 0; i < Count1; i++) {
         // Read ONLY the bold product title inside card i
         const expectedText1 = await AllProducts2.nth(i).locator('b').textContent();
 
@@ -101,14 +105,41 @@ test.only('Full e-commerce flow', async function ({ page }) {
     await Apply.click();
     // Asserting the coupon success message is displayed
     const CouponMsg =  await page.locator('[style*="green"]');
-    await expect(CouponMsg).toHaveText('* Coupon Applied!');
+    await expect(CouponMsg).toHaveText('* Coupon Applied');
     const CouponMsgText = await CouponMsg.textContent();
     console.log(CouponMsgText);
-
     // await page.pause();
-
-
+    //secting country from auto-suggest dropdown (dynamic dropdown)
+    //PressSequentially , when there is auto-suggest dropdown
+    const Country = await page.locator('[placeholder="Select Country"]');
+    await Country.pressSequentially("ind");
+    await page.pause();
+    // After typing we get a list of countries, we need to select the required country from the list
+    const dropdown = await page.locator('.ta-results');
+    await dropdown.waitFor();
+    // since we have to select dynamically. Using for loop 
+    // Whenever the loop, get the count
+    // From the dropdown, we are looking for the buttons
+    const Options =await dropdown.locator('[type="button"]').count();
+    console.log(Options);
+    await page.pause();
+    for (let i = 0;i< Options; i++){
+        const optionText = await dropdown.locator('[type="button"]').nth(i).textContent();
+        console.log(optionText);
+        console.log(typeof(optionText));
+        if (optionText === " India") {
+            await dropdown.locator('[type="button"]').nth(i).click();
+            break;
+        }
+    }
+    await page.pause();    
+    await expect(page.locator('.user__name [type="text"]').first()).toHaveText("ananthasridhar130892@gmail.com");
+    await page.pause();
+    //place order button click
+    await page.locator('.actions .btnn').click();
+    await page.pause();
     
+
 
 
 }); 
