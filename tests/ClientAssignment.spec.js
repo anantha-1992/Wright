@@ -163,12 +163,21 @@ test.only('Full e-commerce flow', async function ({ page }) {
     await page.locator('[routerlink*=myorders]').first().click();
     await page.pause();
     //checking order id in the order history list
-    const rows= await page.locator('tbody tr');
+    const rows =  page.locator('tbody tr');
     await rows.first().waitFor();
     const row_count = await rows.count();
     console.log(row_count);
 
+    for(let i=0 ;i<row_count; i++){
+        const orderText = await rows.nth(i).locator('th').textContent()
+        console.log(orderText)
+        if(orderText===OrderID_1){
+            await page.locator('td .btn-primary').first().click();
+            break;
+        }
 
+    }
+    await page.pause();
 
 
 }); 
