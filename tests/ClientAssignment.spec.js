@@ -178,6 +178,22 @@ test.only('Full e-commerce flow', async function ({ page }) {
 
     }
     await page.pause();
-
+    // asserting 2nd order
+    await page.locator('[routerlink*="myorders"]').nth(1).click();
+    const rows1 =  page.locator('tbody tr');
+    await rows1.first().waitFor();
+    const row_count1 = await rows1.count();
+    console.log(row_count1);
+    for(let i=0 ; i<row_count1 ; i++){
+        const OrderText2= await rows1.nth(i).locator('th').textContent();
+        console.log(OrderText2);
+        if(OrderText2===OrderID_2){
+            await page.locator('td .btn-primary').first().click();
+            break;
+        }
+    }
+    await page.pause();
+ 
 
 }); 
+
