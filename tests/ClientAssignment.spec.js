@@ -138,7 +138,36 @@ test.only('Full e-commerce flow', async function ({ page }) {
     //place order button click
     await page.locator('.actions .btnn').click();
     await page.pause();
+    // Asserting the order confirmation message is displayed
+    await expect( page.locator('.hero-primary')).toHaveText(" Thankyou for the order. ");
+    // Asserting the order ID is displayed
+    const OrderID = await page.locator('.em-spacer-1 label').allTextContents();
+    console.log(OrderID);
+
+//orderID-1
+    const Parts1 = OrderID[1].split('|');
+    console.log(Parts1);
+    const OrderID_1 = Parts1[1].trim();
+    console.log(OrderID_1);
+//orderID-2
     
+    const Part2 = OrderID[2].split('|');
+    console.log(Part2);
+    const OrderID_2 = Part2[1].trim();
+    console.log(OrderID_2);
+  
+    const Id =[OrderID_1,OrderID_2];
+    console.log(Id);
+
+    // Order history Page
+    await page.locator('[routerlink*=myorders]').first().click();
+    await page.pause();
+    //checking order id in the order history list
+    const rows= await page.locator('tbody tr');
+    await rows.first().waitFor();
+    const row_count = await rows.count();
+    console.log(row_count);
+
 
 
 
